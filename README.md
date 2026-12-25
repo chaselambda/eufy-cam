@@ -192,12 +192,15 @@ journalctl -u eufy-capture -f
 Deploy changes to the production server:
 
 ```bash
-bash scripts/deploy.sh
+bash scripts/deploy.sh              # server keeps its own .env
+bash scripts/deploy.sh --push-env   # also replace the server's .env with yours
 ```
 
-This cross-compiles the binary, uploads it and `.env`, pulls the latest code,
-reinstalls the unit files and restarts the services on the server defined by
-`DEPLOY_HOST` in `.env`. Push to `origin/main` first.
+This cross-compiles the binary, uploads it, pulls the latest code, reinstalls
+the unit files and restarts the services on `DEPLOY_HOST` (from the environment
+or `.env`). Push to `origin/main` first. The server's `.env` is the source of
+truth; `--push-env` refuses to run if your local `.env` lacks any key the
+server's has.
 
 ## Running (Development)
 
