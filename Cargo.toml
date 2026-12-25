@@ -1,0 +1,49 @@
+[package]
+name = "eufy-cam"
+version = "0.1.0"
+edition = "2021"
+description = "Package detection from a Eufy camera: capture loop, MQTT broker and healthcheck"
+publish = false
+
+[[bin]]
+name = "eufy-cam"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+chrono-tz = { version = "0.10", default-features = false }
+dotenvy = "0.15"
+hex = "0.4"
+md-5 = "0.10"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+socket2 = "0.5"
+tokio = { version = "1", features = ["rt", "net", "time", "process", "macros", "sync", "io-util", "io-std", "signal", "fs"] }
+
+# HTTP clients (Eufy cloud, Anthropic, Gemini, Slack)
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+
+# Eufy crypto
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+ecb = { version = "0.1", features = ["alloc"] }
+p256 = { version = "0.13", features = ["ecdh"] }
+rsa = "0.9"
+
+# Images
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+ab_glyph = "0.2"
+
+# MQTT client (capture -> broker); its packet codec is reused by the broker
+rumqttc = { version = "0.24", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
